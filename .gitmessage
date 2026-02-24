@@ -1,0 +1,29 @@
+# type(scope): imperative summary
+#
+# Why:
+# - What user-visible or operational problem this solves.
+#
+# What:
+# - Main technical changes.
+#
+# Risk:
+# - Behavioral, migration, API, or rollback risk.
+#
+# Validation:
+# - Tests run, manual checks, and perf delta (before -> after).
+#
+# Example:
+# perf(transaction-group): reduce N+1 in batch processing
+#
+# Why:
+# - Batch processing slowed down on large datasets.
+#
+# What:
+# - Eager-load related transactions and cache account lookups per batch.
+#
+# Risk:
+# - Low; read-path only and existing API contracts unchanged.
+#
+# Validation:
+# - phpunit tests/feature/Api/V1/...
+# - Local benchmark: 1.9s -> 480ms
